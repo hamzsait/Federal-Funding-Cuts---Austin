@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Austin's Public Health Crisis - Act Now</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --danger-red: #dc2626;
+            --warning-orange: #ea580c;
+            --dark-bg: #0f172a;
+            --light-text: #f8fafc;
+            --mid-text: #94a3b8;
+            --accent-blue: #3b82f6;
+            --success-green: #16a34a;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(circle at 20% 80%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+        
+        .pulse-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.2), transparent);
+            animation: pulse 4s ease-in-out infinite;
+            filter: blur(60px);
+            z-index: 0;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .emergency-badge {
+            display: inline-block;
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid var(--danger-red);
+            color: #fca5a5;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            animation: blink 2s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #dc2626 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--mid-text);
+            margin-bottom: 3rem;
+            line-height: 1.5;
+        }
+        
+        /* Impact Numbers */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 4rem 0;
+            max-width: 900px;
+        }
+        
+        .impact-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(248, 250, 252, 0.1);
+            padding: 1.5rem;
+            border-radius: 16px;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+        
+        .impact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--danger-red);
+            box-shadow: 0 10px 40px rgba(220, 38, 38, 0.2);
+        }
+        
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--danger-red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-label {
+            font-size: 0.875rem;
+            color: var(--mid-text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        /* Program Cuts Visual */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .program-card {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(30, 41, 59, 0.5) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .program-card::before {
+            content: '⚠️';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 80px;
+            opacity: 0.1;
+        }
+        
+        .program-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--light-text);
+        }
+        
+        .program-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .status-eliminated {
+            background: rgba(220, 38, 38, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(220, 38, 38, 0.5);
+        }
+        
+        .status-reduced {
+            background: rgba(234, 88, 12, 0.2);
+            color: #fed7aa;
+            border: 1px solid rgba(234, 88, 12, 0.5);
+        }
+        
+        .program-impact {
+            color: var(--mid-text);
+            line-height: 1.6;
+        }
+        
+        /* Vaccination Crisis */
+        .vax-warning {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(234, 88, 12, 0.1) 100%);
+            border: 2px solid var(--danger-red);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .vax-warning::before {
+            content: '⚠️';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: var(--dark-bg);
+            padding: 0 1rem;
+        }
+        
+        .vax-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .vax-stat {
+            text-align: center;
+        }
+        
+        .vax-percentage {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--warning-orange);
+        }
+        
+        .vax-label {
+            color: var(--mid-text);
+            margin-top: 0.5rem;
+        }
+        
+        /* Funding Table */
+        .funding-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--light-text);
+            border-bottom: 2px solid rgba(248, 250, 252, 0.1);
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(248, 250, 252, 0.05);
+            color: var(--mid-text);
+        }
+        
+        .amount-lost {
+            color: var(--danger-red);
+            font-weight: 600;
+        }
+        
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(220, 38, 38, 0.2) 100%);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--danger-red), var(--warning-orange));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid rgba(248, 250, 252, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(248, 250, 252, 0.1);
+        }
+        
+        /* Quote */
+        .quote {
+            background: rgba(30, 41, 59, 0.3);
+            border-left: 4px solid var(--danger-red);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 1.25rem;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            margin-top: 1rem;
+            font-style: normal;
+            color: var(--mid-text);
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--danger-red), var(--warning-orange));
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="hero">
+        <div class="pulse-bg"></div>
+        <div class="hero-content">
+            <span class="emergency-badge">🚨 PUBLIC HEALTH EMERGENCY</span>
+            <h1>Austin Is Losing Its Health Safety Net</h1>
+            <p class="subtitle">$300 million in federal cuts. 95 health workers eliminated. Your community at risk.</p>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number" data-count="300">$0M</div>
+                    <div class="impact-label">Federal Funding Lost</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number" data-count="95">0</div>
+                    <div class="impact-label">Health Workers Eliminated</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number" data-count="51">0%</div>
+                    <div class="impact-label">APH Positions Funded by Grants</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number" data-count="89.6">0%</div>
+                    <div class="impact-label">Travis County MMR Rate</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </div>
+    
+    <section>
+        <h2 class="section-title">Critical Programs Being Gutted</h2>
+        
+        <div class="programs-grid">
+            <div class="program-card">
+                <h3 class="program-name">Mobile Vaccination Team</h3>
+                <span class="program-status status-reduced">50% Staff Cut</span>
+                <p class="program-impact">Fewer vaccine clinics in underserved neighborhoods during rising measles risk.</p>
+            </div>
+            
+            <div class="program-card">
+                <h3 class="program-name">HIV/STI Mobile Testing</h3>
+                <span class="program-status status-eliminated">Eliminated</span>
+                <p class="program-impact">Community testing eliminated. HIV diagnoses have risen for 4 straight years.</p>
+            </div>
+            
+            <div class="program-card">
+                <h3 class="program-name">Refugee Screening Clinic</h3>
+                <span class="program-status status-eliminated">Shutting Down</span>
+                <p class="program-impact">Refugees now face hundreds in out-of-pocket costs for required screenings.</p>
+            </div>
+            
+            <div class="program-card">
+                <h3 class="program-name">Emergency Preparedness</h3>
+                <span class="program-status status-reduced">Severely Reduced</span>
+                <p class="program-impact">Lost air monitoring for bioterrorism. Cuts hinder flood and pandemic response.</p>
+            </div>
+            
+            <div class="program-card">
+                <h3 class="program-name">Disease Surveillance</h3>
+                <span class="program-status status-reduced">Staff Lost</span>
+                <p class="program-impact">Veteran epidemiologists lost. Slower response to infectious outbreaks.</p>
+            </div>
+            
+            <div class="program-card">
+                <h3 class="program-name">Flood Infrastructure</h3>
+                <span class="program-status status-eliminated">$50M Lost</span>
+                <p class="program-impact">BRIC funding eliminated. Southeast Austin remains vulnerable to catastrophic flooding.</p>
+            </div>
+        </div>
+        
+        <div class="quote">
+            "The loss of these experienced staff cannot be overstated."
+            <div class="quote-author">— Dr. Desmar Walkes, Austin-Travis County Health Authority</div>
+        </div>
+    </section>
+    
+    <section>
+        <h2 class="section-title">⚠️ Measles Crisis Looming</h2>
+        
+        <div class="vax-warning">
+            <p style="font-size: 1.25rem; text-align: center; margin-bottom: 1rem;">
+                <strong>CDC Warning:</strong> Schools under 90% MMR vaccination have a 51% risk of measles outbreaks
+            </p>
+            
+            <div class="vax-stats">
+                <div class="vax-stat">
+                    <div class="vax-percentage">89.6%</div>
+                    <div class="vax-label">Travis County MMR Rate<br>(Lowest among large TX counties)</div>
+                </div>
+                <div class="vax-stat">
+                    <div class="vax-percentage">64%</div>
+                    <div class="vax-label">Austin Waldorf<br>Vaccination Rate</div>
+                </div>
+                <div class="vax-stat">
+                    <div class="vax-percentage">63%</div>
+                    <div class="vax-label">Acton Academy<br>Vaccination Rate</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; color: #fca5a5; font-weight: 600;">
+                APH: "If the current outbreak happened next fiscal year, we'd have a skeleton crew."
+            </p>
+        </div>
+    </section>
+    
+    <section>
+        <h2 class="section-title">Federal Funding Eliminated or At Risk</h2>
+        
+        <div class="funding-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Grant</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TPW</td>
+                        <td>I-35 Cap & Stitch Project</td>
+                        <td class="amount-lost">$105,000,000</td>
+                        <td>Rescinded</td>
+                    </tr>
+                    <tr>
+                        <td>CDS</td>
+                        <td>Building Resilient Infrastructure (BRIC)</td>
+                        <td class="amount-lost">$50,000,000</td>
+                        <td>Eliminated</td>
+                    </tr>
+                    <tr>
+                        <td>Austin Energy</td>
+                        <td>Solar for All</td>
+                        <td class="amount-lost">$31,590,000</td>
+                        <td>At Risk</td>
+                    </tr>
+                    <tr>
+                        <td>Austin Energy</td>
+                        <td>EV Charging Stations</td>
+                        <td class="amount-lost">$15,000,000</td>
+                        <td>Paused</td>
+                    </tr>
+                    <tr>
+                        <td>APH</td>
+                        <td>COVID-19 Vaccination Capacity</td>
+                        <td class="amount-lost">$8,706,182</td>
+                        <td>Eliminated</td>
+                    </tr>
+                    <tr>
+                        <td>APH</td>
+                        <td>CDC COVID-19 Health Disparities</td>
+                        <td class="amount-lost">$4,087,502</td>
+                        <td>Eliminated</td>
+                    </tr>
+                    <tr>
+                        <td>APH</td>
+                        <td>COVID-19 Epidemiology</td>
+                        <td class="amount-lost">$1,653,091</td>
+                        <td>Eliminated</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    <section>
+        <div class="cta-section">
+            <h2 class="cta-title">Austin's Health Infrastructure Is Collapsing</h2>
+            <p style="font-size: 1.25rem; margin-bottom: 1rem;">We need immediate action to restore funding and protect our community.</p>
+            <p style="color: var(--mid-text);">Contact your representatives. Attend city council meetings. Share this crisis.</p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="shareThis()">Share This Crisis</button>
+                <a href="mailto:?subject=Austin Public Health Crisis&body=Austin has lost $300M in federal health funding. Learn more: [URL]" class="btn btn-secondary">Email Representatives</a>
+                <button class="btn btn-secondary" onclick="downloadReport()">Download Full Report</button>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Animate numbers on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const animateValue = (element, start, end, duration) => {
+            let current = start;
+            const range = end - start;
+            const increment = range / (duration / 16);
+            const isPercentage = element.textContent.includes('%');
+            const isDollar = element.textContent.includes('$');
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                
+                if (isDollar) {
+                    element.textContent = `$${Math.floor(current)}M`;
+                } else if (isPercentage) {
+                    element.textContent = `${current.toFixed(1)}%`;
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.animated) {
+                    const endValue = parseFloat(entry.target.dataset.count);
+                    animateValue(entry.target, 0, endValue, 2000);
+                    entry.target.animated = true;
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.impact-number').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPosition = window.scrollY;
+            const progress = (scrollPosition / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        });
+        
+        // Share functionality
+        function shareThis() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Austin Public Health Crisis',
+                    text: 'Austin has lost $300M in federal health funding, eliminating 95 health workers and critical programs.',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        }
+        
+        // Download report
+        function downloadReport() {
+            alert('Full report download would be implemented here');
+        }
+        
+        // Add hover effects to cards
+        document.querySelectorAll('.program-card, .impact-card').forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                e.target.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', (e) => {
+                e.target.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
